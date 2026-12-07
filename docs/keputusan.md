@@ -48,6 +48,21 @@ Alternatif yang menggunakan region di luar Indonesia dinyatakan GUGUR.
 - Biaya bulanan: $154.48.
 - Biaya tahunan: $1,853.76.
 
+### Catatan Estimasi Biaya
+
+- Estimasi biaya menggunakan skenario awal 1.000 pengguna.
+- Kebutuhan penyimpanan data utama sebesar 13 GB
+  dan cadangan sebesar 13 GB.
+- Kapasitas dan biaya backup perlu divalidasi.
+- Transfer data keluar 100 GB per bulan merupakan
+  asumsi awal.
+- Skenario 10.000 pengguna memerlukan penyesuaian
+  kapasitas dan estimasi ulang biaya.
+- Uptime 99,9% merupakan target layanan,
+  bukan jaminan konfigurasi awal.
+- Biaya dan kapasitas akan dievaluasi kembali
+  berdasarkan hasil pengujian.
+
 ### Region
 - AWS Jakarta (ap-southeast-3).
 - Google Cloud Jakarta (asia-southeast2).
