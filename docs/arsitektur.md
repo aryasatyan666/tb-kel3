@@ -35,7 +35,9 @@ flowchart LR
 ```
 
 ## 2. Diagram Container 
-```
+
+
+```mermaid
 flowchart TB
     P["Pasien"]
     T["Petugas Puskesmas"]
