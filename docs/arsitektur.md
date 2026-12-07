@@ -34,35 +34,37 @@ flowchart LR
     class W,H luar
 ```
 
-## 2. Diagram Container 
+## 2. Diagram Container (C4 Level 2)
+
 ```mermaid
 flowchart TB
     P["Pasien"]
     T["Petugas Puskesmas"]
-    W["WhatsApp"]
+    W["WhatsApp Gateway"]
     H["SATUSEHAT"]
 
-    subgraph S["Sistem Antrean Puskesmas"]
-        A["Aplikasi Web<br/>PHP + Apache, container Docker"]
-        D[("PostgreSQL 17<br/>Menyimpan tiket antrean")]
+    subgraph S["Sistem Antrean Puskesmas - AWS Jakarta (ap-southeast-3)"]
+        A["Aplikasi Web<br/>PHP + Apache + Docker<br/>AWS Elastic Beanstalk"]
+        D[("Amazon RDS PostgreSQL")]
         N["Worker Notifikasi<br/>Rencana"]
-        F[("Penyimpanan Rujukan<br/>Object storage, rencana")]
+        F[("Amazon S3<br/>Penyimpanan Rujukan - Rencana")]
     end
 
-    P -- "HTTPS: ambil nomor dan lihat antrean" --> A
-    T -- "HTTPS, login: kelola dan panggil antrean" --> A
-    A -- "Simpan dan baca tiket" --> D
-    A -. "Simpan surat rujukan" .-> F
+    P -- "HTTPS: ambil nomor antrean" --> A
+    T -- "HTTPS: kelola antrean" --> A
+    A -- "SQL/TLS: simpan dan baca data" --> D
+    A -. "HTTPS: simpan rujukan" .-> F
     A -. "Antrean tugas notifikasi" .-> N
-    N -- "Baca nomor antrean dan nomor HP" --> D
-    N -- "Mengirim permintaan notifikasi" --> W
-    W -. "Memberi informasi giliran" .-> P
-    A -. "Integrasi data kunjungan mendatang" .-> H
+    N -. "SQL/TLS: baca data antrean" .-> D
+    N -. "API/HTTPS: kirim notifikasi" .-> W
+    W -. "Informasi giliran" .-> P
+    A -. "API/HTTPS: integrasi mendatang" .-> H
 
     classDef kita fill:#0B1250,stroke:#0B1250,color:#fff
     classDef rencana fill:#fff,stroke:#0B1250,color:#0B1250,stroke-dasharray:2 2
     classDef luar fill:#EEF0F8,stroke:#8A8FA0,color:#222,stroke-dasharray:5 5
+
     class A,D kita
     class N,F rencana
     class W,H luar
-    ```
+```
