@@ -43,6 +43,7 @@ RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 # pdo_pgsql (PostgreSQL), pcntl (worker berhenti dengan rapi), opcache;
 # supervisor untuk mode satu container. libpq-dev hanya untuk kompilasi.
 RUN apt-get update \
+ && apt-get upgrade -y \
  && apt-get install -y --no-install-recommends libpq-dev supervisor \
  && docker-php-ext-install -j"$(nproc)" pdo_pgsql pcntl opcache \
  && apt-mark manual libpq5 \
